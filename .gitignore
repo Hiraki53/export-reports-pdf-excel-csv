@@ -42,3 +42,8 @@ build/
 *.war
 .metadata/
 /bin/
+
+# Ignore local temporary files and folders
+src/main/resources/temp/
+**/temp/
+*.xlsx
