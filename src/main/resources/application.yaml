@@ -1,0 +1,22 @@
+spring:
+    application:
+        name: ReportApplication
+    datasource:
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        url: jdbc:mysql://localhost:3306/myblog
+        username: root
+        password: Konodioda1412!
+
+# Hibernate Configuration
+    jpa:
+        show-sql: true
+        hibernate:
+            ddl-auto: create-drop
+
+        properties:
+            hibernate:
+                format_sql: true
+
+    thymeleaf:
+        prefix: classpath:/templates/
+        suffix: .html

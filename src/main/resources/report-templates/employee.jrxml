@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<jasperReport
+    xmlns="http://jasperreports.sourceforge.net/jasperreports"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+    http://jasperreports.sourceforge.net/jasperreports
+    http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+
+    name="employee_report"
+    pageWidth="842"
+    pageHeight="595"
+    orientation="Landscape"
+    columnWidth="802"
+    leftMargin="20"
+    rightMargin="20"
+    topMargin="20"
+    bottomMargin="20">
+
+    <!-- PARAMETERS -->
+
+    <parameter name="showName" class="java.lang.Boolean"/>
+    <parameter name="showEmail" class="java.lang.Boolean"/>
+    <parameter name="showPhone" class="java.lang.Boolean"/>
+    <parameter name="showDepartment" class="java.lang.Boolean"/>
+    <parameter name="showSalary" class="java.lang.Boolean"/>
+    <parameter name="showAddress" class="java.lang.Boolean"/>
+
+    <!-- FIELDS -->
+
+    <field name="name" class="java.lang.String"/>
+    <field name="email" class="java.lang.String"/>
+    <field name="phone" class="java.lang.String"/>
+    <field name="department" class="java.lang.String"/>
+    <field name="salary" class="java.lang.Double"/>
+    <field name="address" class="java.lang.String"/>
+
+    <!-- TITLE -->
+
+    <title>
+        <band height="50">
+
+            <staticText>
+                <reportElement x="0" y="10" width="400" height="30"/>
+                <textElement textAlignment="Center">
+                    <font size="18" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Employee Report]]></text>
+            </staticText>
+
+        </band>
+    </title>
+
+    <!-- COLUMN HEADER -->
+
+    <columnHeader>
+        <band height="30">
+
+            <!-- NAME -->
+
+            <staticText>
+                <reportElement
+                    x="0"
+                    y="0"
+                    width="120"
+                    height="30">
+                    <printWhenExpression><![CDATA[$P{showName}]]></printWhenExpression>
+                </reportElement>
+
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+
+                <text><![CDATA[Name]]></text>
+            </staticText>
+
+            <!-- EMAIL -->
+
+            <staticText>
+                <reportElement
+                    x="120"
+                    y="0"
+                    width="180"
+                    height="30">
+                    <printWhenExpression><![CDATA[$P{showEmail}]]></printWhenExpression>
+                </reportElement>
+
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+
+                <text><![CDATA[Email]]></text>
+            </staticText>
+
+            <!-- PHONE -->
+
+            <staticText>
+                <reportElement
+                    x="300"
+                    y="0"
+                    width="120"
+                    height="30">
+                    <printWhenExpression><![CDATA[$P{showPhone}]]></printWhenExpression>
+                </reportElement>
+
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+
+                <text><![CDATA[Phone]]></text>
+            </staticText>
+
+            <!-- DEPARTMENT -->
+
+            <staticText>
+                <reportElement
+                    x="420"
+                    y="0"
+                    width="120"
+                    height="30">
+                    <printWhenExpression><![CDATA[$P{showDepartment}]]></printWhenExpression>
+                </reportElement>
+
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+
+                <text><![CDATA[Department]]></text>
+            </staticText>
+
+            <!-- SALARY -->
+
+            <staticText>
+                <reportElement
+                    x="540"
+                    y="0"
+                    width="120"
+                    height="30">
+                    <printWhenExpression><![CDATA[$P{showSalary}]]></printWhenExpression>
+                </reportElement>
+
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+
+                <text><![CDATA[Salary]]></text>
+            </staticText>
+
+            <!-- ADDRESS -->
+
+            <staticText>
+                <reportElement
+                    x="660"
+                    y="0"
+                    width="140"
+                    height="30">
+                    <printWhenExpression><![CDATA[$P{showAddress}]]></printWhenExpression>
+                </reportElement>
+
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+
+                <text><![CDATA[Address]]></text>
+            </staticText>
+
+        </band>
+    </columnHeader>
+
+    <!-- DETAIL -->
+
+    <detail>
+        <band height="25">
+
+            <!-- NAME -->
+
+            <textField>
+                <reportElement
+                    x="0"
+                    y="0"
+                    width="120"
+                    height="25">
+                    <printWhenExpression><![CDATA[$P{showName}]]></printWhenExpression>
+                </reportElement>
+
+                <textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+            </textField>
+
+            <!-- EMAIL -->
+
+            <textField>
+                <reportElement
+                    x="120"
+                    y="0"
+                    width="180"
+                    height="25">
+                    <printWhenExpression><![CDATA[$P{showEmail}]]></printWhenExpression>
+                </reportElement>
+
+                <textFieldExpression><![CDATA[$F{email}]]></textFieldExpression>
+            </textField>
+
+            <!-- PHONE -->
+
+            <textField>
+                <reportElement
+                    x="300"
+                    y="0"
+                    width="120"
+                    height="25">
+                    <printWhenExpression><![CDATA[$P{showPhone}]]></printWhenExpression>
+                </reportElement>
+
+                <textFieldExpression><![CDATA[$F{phone}]]></textFieldExpression>
+            </textField>
+
+            <!-- DEPARTMENT -->
+
+            <textField>
+                <reportElement
+                    x="420"
+                    y="0"
+                    width="120"
+                    height="25">
+                    <printWhenExpression><![CDATA[$P{showDepartment}]]></printWhenExpression>
+                </reportElement>
+
+                <textFieldExpression><![CDATA[$F{department}]]></textFieldExpression>
+            </textField>
+
+            <!-- SALARY -->
+
+            <textField>
+                <reportElement
+                    x="540"
+                    y="0"
+                    width="120"
+                    height="25">
+                    <printWhenExpression><![CDATA[$P{showSalary}]]></printWhenExpression>
+                </reportElement>
+
+                <textFieldExpression><![CDATA[$F{salary}]]></textFieldExpression>
+            </textField>
+
+            <!-- ADDRESS -->
+
+            <textField>
+                <reportElement
+                    x="660"
+                    y="0"
+                    width="140"
+                    height="25">
+                    <printWhenExpression><![CDATA[$P{showAddress}]]></printWhenExpression>
+                </reportElement>
+
+                <textFieldExpression><![CDATA[$F{address}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+</jasperReport>
