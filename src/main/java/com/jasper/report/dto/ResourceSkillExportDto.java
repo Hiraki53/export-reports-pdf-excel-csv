@@ -1,6 +1,6 @@
 package com.jasper.report.dto;
 
-import java.util.List;
+import java.util.Set;
 
 import com.jasper.report.enums.ExportColumn;
 
@@ -13,5 +13,5 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class ResourceSkillExportDto  {
 
-    private List<ExportColumn> columns;
+    private Set<ExportColumn> columns;
 }

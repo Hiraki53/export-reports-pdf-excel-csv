@@ -15,8 +15,6 @@ import lombok.NoArgsConstructor;
 public class Employee {
 
     @Id
-    private Long id;
-
     private String employeeId;
     private String employeeName;
     private String department;
