@@ -3,7 +3,6 @@ package com.jasper.report.controllers;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -17,12 +16,14 @@ import com.jasper.report.dto.ResourceSkillExportDto;
 import com.jasper.report.enums.ExportColumn;
 import com.jasper.report.services.ExcelExportService;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
 @RequestMapping("/excel")
+@RequiredArgsConstructor
 public class ExcelController {
 
-    @Autowired
-    private ExcelExportService service;
+    private final ExcelExportService service;
 
     @PostMapping("/export")
     public ResponseEntity<InputStreamResource> exportExcel(

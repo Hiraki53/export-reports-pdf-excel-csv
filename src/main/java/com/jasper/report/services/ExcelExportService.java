@@ -2,7 +2,6 @@ package com.jasper.report.services;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
-import java.io.FileOutputStream;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -12,14 +11,35 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
+import com.jasper.report.Mapper.EmployeeMapper;
 import com.jasper.report.dto.EmployeeDto;
 import com.jasper.report.enums.ExportColumn;
+import com.jasper.report.models.Employee;
+import com.jasper.report.repository.EmployeeRepository;
+
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 public class ExcelExportService {
+	
+	private final EmployeeRepository employeeRepository;
+
+	private final EmployeeMapper empMapper;
+	
+    // Insert Row Index
+    private static final int DATA_START_ROW = 9;
+	
+	public List<EmployeeDto> getAllEmployees() {
+        return employeeRepository.findAll()
+                .stream()
+                .map(empMapper::toResponse)
+                .toList();
+    }
 	
 	// Map the Columns
 	private static final Map<ExportColumn, Integer> COLUMN_MAPPING =
@@ -59,11 +79,10 @@ public class ExcelExportService {
             }
         }
         
-        List<EmployeeDto> employees = getTestData();
-        
-        // Insert data
-        int startRow = 9;
+        List<EmployeeDto> employees = getAllEmployees();
 
+        int startRow = DATA_START_ROW;
+        
         for(EmployeeDto emp : employees) {
 
             Row row = sheet.getRow(startRow);
@@ -72,14 +91,14 @@ public class ExcelExportService {
                 row = sheet.createRow(startRow);
             }
 
-            setCellValue(row, 2, emp.getEmployeeId());
-            setCellValue(row, 3, emp.getEmployeeName());
-            setCellValue(row, 4, emp.getDepartment());
-            setCellValue(row, 5, emp.getPosition());
-            setCellValue(row, 23, emp.getAssembleLevel());
-            setCellValue(row, 25, emp.getCobolLevel());
-            setCellValue(row, 29, emp.getJavaLevel());
-            setCellValue(row, 31, emp.getPythonLevel());
+            setCellValue(row, COLUMN_MAPPING.get(ExportColumn.EMPLOYEE_ID), emp.getEmployeeId());
+            setCellValue(row, COLUMN_MAPPING.get(ExportColumn.EMPLOYEE_NAME), emp.getEmployeeName());
+            setCellValue(row, COLUMN_MAPPING.get(ExportColumn.DEPARTMENT), emp.getDepartment());
+            setCellValue(row, COLUMN_MAPPING.get(ExportColumn.POSITION), emp.getPosition());
+            setCellValue(row, COLUMN_MAPPING.get(ExportColumn.ASSEMBLE_LEVEL), emp.getAssembleLevel());
+            setCellValue(row, COLUMN_MAPPING.get(ExportColumn.COBOL_LEVEL), emp.getCobolLevel());
+            setCellValue(row, COLUMN_MAPPING.get(ExportColumn.JAVA_LEVEL), emp.getJavaLevel());
+            setCellValue(row, COLUMN_MAPPING.get(ExportColumn.PYTHON_LEVEL), emp.getPythonLevel());
 
             startRow++;
         }
@@ -89,12 +108,6 @@ public class ExcelExportService {
                 new ByteArrayOutputStream();
 
         workbook.write(out);
-        
-        FileOutputStream fos =
-        		new FileOutputStream("D:/DAT/SpringBoot/report/src/main/resources/temp/test.xlsx");
-        
-        workbook.write(fos);
-        fos.close();
         workbook.close();
         
         return new ByteArrayInputStream(

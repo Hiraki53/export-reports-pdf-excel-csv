@@ -32,6 +32,11 @@ build/
 ### VS Code ###
 .vscode/
 
+# Secrets
+.env
+.env.local
+application-local.yaml
+
 ### Java/Spring Boot ###
 /target/
 /build/
@@ -47,3 +52,7 @@ build/
 src/main/resources/temp/
 **/temp/
 *.xlsx
+
+# Log files
+*.log
+logs/
